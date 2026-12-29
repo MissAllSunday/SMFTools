@@ -9,12 +9,15 @@ Designed to be reusable across mods without modifying the core templates: copy w
 ```text
 SMFTools/
 ├── builds/
-│   ├── Makefile                 # Generic dev, lint, test, sync & packaging helper
-│   └── Makefile.local.example   # Per-mod overrides template
+│   ├── Makefile
+│   └── Makefile.local.example
 ├── prompts/
-│   └── compat-verification/
-│       ├── guide.md             # Generic PHP & DB compatibility checklist
-│       └── requirements.md      # Tooling & local agent context requirements
+│   ├── requirements.md
+│   ├── compat-verification/
+│   │   └── guide.md
+│   └── release-checklist/
+│       └── guide.md
+├── .gitignore
 ├── LICENSE
 └── README.md
 ```
@@ -53,7 +56,7 @@ make sync SMF_DIR=/path/to/smf
 
 A parameterized checklist to verify that an SMF 2.1 mod complies with its declared **PHP floor** and SMF 2.1's minimum database requirements (**MySQL >= 5.6**, **MariaDB >= 10**, **PostgreSQL >= 9.6**).
 
-1. Check [`prompts/compat-verification/requirements.md`](prompts/compat-verification/requirements.md) for CLI tools and optional dependencies (Docker, Composer, Git).
+1. Check [`prompts/requirements.md`](prompts/requirements.md) for CLI tools and optional dependencies (Docker, Composer, Git).
 2. Copy `guide.md` into an untracked folder in your mod (e.g., `tmp/compat-verification-guide.md`).
 3. Fill in the **Parameters** block (`MOD_DIR`, `PHP_FLOOR`, `SMF_CORE`, `CODE_DIRS`, `SQL_SURFACE`). Leave optional parameters blank (`""`) to skip them.
 4. Run the guide step by step with a local coding agent (recommended: `32k` minimum context window, `64k` recommended) or manually.
@@ -62,6 +65,7 @@ A parameterized checklist to verify that an SMF 2.1 mod complies with its declar
 
 - Directories and documentation/script files use `kebab-case`.
 - Standard root/tool filenames remain unchanged (`README.md`, `LICENSE`, `Makefile`).
+- **Sensible defaults:** Tools and guides assume SMF's standard directory layout (`Sources/`, `Themes/default/`) out of the box. If a mod uses a custom structure, override `PKG_DIRS` / `CODE_DIRS` / `THEME_DIRS` in `Makefile.local` or in the guide's `Parameters` block.
 
 ## License
 

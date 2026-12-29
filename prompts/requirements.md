@@ -10,6 +10,7 @@ Keep this file separate from the verification guide so the local agent doesn't w
 - **PHP CLI & Composer** *(optional)*: Needed for **A3** (`PHPCompatibility`), **A4** (`composer.lock` inspection), and **A6** (`phpunit` / `phpstan`). Skipped automatically if the mod does not use Composer.
 - **Git** *(optional)*: Used to revert `composer.json` / `composer.lock` after **A3** (`git checkout -- ...`) and keep the guide untracked.
 - **Local SMF 2.1 copy** *(read-only, optional)*: Referenced only if the agent needs to inspect core driver behavior (`SMF_DB_PG`, `SMF_PKG_MYSQL`, `SMF_INSTALL`).
+- **Node.js & npm** *(optional)*: Only needed if the mod includes a frontend build step (`package.json`).
 
 ## 2. Local LLM / Agent Requirements
 - **Tooling:** Must support **terminal command execution** and **file editing** (to tick `- [ ]` -> `- [x]` checkboxes and update the `Findings Log`).
