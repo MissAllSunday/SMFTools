@@ -26,7 +26,7 @@ SMFTools/
 Copy `builds/Makefile` into the root of your mod:
 
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/MissAllSunday/SMFTools/main/builds/Makefile.local.example](https://raw.githubusercontent.com/MissAllSunday/SMFTools/main/builds/Makefile) -o Makefile.local.example
+curl -fsSL https://raw.githubusercontent.com/MissAllSunday/SMFTools/main/builds/Makefile -o Makefile
 ```
 
 Metadata (`PKG_ID`, `VERSION`, `ZIP_NAME`) is read directly from `package-info.xml`. Composer, PHPStan, and PHPUnit targets are optional and skip cleanly if not configured.
