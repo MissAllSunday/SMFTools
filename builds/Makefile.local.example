@@ -1,0 +1,21 @@
+# Copy this file to `Makefile.local` in your mod root to override defaults
+# from the shared `Makefile` without modifying it.
+
+# Minimum PHP version required by the mod (checked by `make install`)
+# PHP_FLOOR := 8.2
+
+# Path to package-info.xml (relative to mod root)
+# PKG_XML := package-info.xml
+
+# Root-level files included in the distributable zip
+# PKG_FILES := package-info.xml readme.md install.php installCheck.php
+
+# Directories included in the distributable zip and copied by `make sync`
+# PKG_DIRS := Sources/MyMod Themes/default
+
+# Local SMF 2.1 installation used by `make sync`
+# SMF_DIR := /path/to/smf
+
+# Output directories
+# BUILD_DIR := build/package
+# DIST_DIR  := dist
