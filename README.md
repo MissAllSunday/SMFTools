@@ -13,16 +13,29 @@ Reusable build tooling and audit checklists for SMF 2.1 mod development.
 │   ├── conventions.md
 │   ├── makefile.md
 │   ├── prompts.md
-│   └── requirements.md
-└── prompts/
-    ├── ci-audit/
-    │   └── guide.md
-    ├── compat-verification/
-    │   └── guide.md
-    ├── release-checklist/
-    │   └── guide.md
-    └── security-audit/
-        └── guide.md
+│   ├── requirements.md
+│   └── templates.md
+├── prompts/
+│   ├── ci-audit/
+│   │   └── guide.md
+│   ├── compat-verification/
+│   │   └── guide.md
+│   ├── release-checklist/
+│   │   └── guide.md
+│   └── security-audit/
+│       └── guide.md
+└── templates/
+    ├── .github/
+    │   └── workflows/
+    │       └── ci.yml
+    ├── composer.json
+    ├── package-info.xml
+    ├── phpstan.neon.dist
+    ├── phpunit.xml.dist
+    ├── stubs/
+    │   └── smf.php
+    └── tests/
+        └── bootstrap.php
 ```
 
 ## Quick Start
@@ -48,6 +61,7 @@ Run `make help` to list available targets. For per-mod overrides (like `PHP_FLOO
 - [`docs/makefile.md`](docs/makefile.md): Full command reference, configurable variables, and `Makefile.local` overrides.
 - [`docs/prompts.md`](docs/prompts.md): Available guides and how to run them.
 - [`docs/requirements.md`](docs/requirements.md): Human-facing CLI and local LLM context requirements.
+- [`docs/templates.md`](docs/templates.md): Starter boilerplate files (`package-info.xml`, `composer.json`, CI workflow, and optional PHPStan/PHPUnit configs).
 - [`docs/conventions.md`](docs/conventions.md): Naming rules and sensible defaults.
 
 ## License

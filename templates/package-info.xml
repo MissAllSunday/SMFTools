@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE package-info SYSTEM "http://www.simplemachines.org/xml/package-info">
+<package-info xmlns="http://www.simplemachines.org/xml/package-info" xmlns:smf="http://www.simplemachines.org/">
+    <id>Author:ModName</id>
+    <name>Mod Display Name</name>
+    <type>modification</type>
+    <version>1.0.0</version>
+
+    <install for="2.1 - 2.1.99">
+        <readme parsebbc="true">readme.txt</readme>
+        <require-dir name="Sources/ModName" destination="$sourcedir" />
+        <!-- <require-dir name="Themes/default/languages" destination="$themedir" /> -->
+        <!-- <database>install.php</database> -->
+        <!-- <hook hook="integrate_actions" function="ModName\Integration::actions" file="$sourcedir/ModName/Integration.php" /> -->
+    </install>
+
+    <uninstall for="2.1 - 2.1.99">
+        <!-- <hook reverse="true" hook="integrate_actions" function="ModName\Integration::actions" file="$sourcedir/ModName/Integration.php" /> -->
+        <remove-dir name="$sourcedir/ModName" />
+        <!-- <remove-file name="$themedir/languages/ModName.english.php" /> -->
+    </uninstall>
+</package-info>
