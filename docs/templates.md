@@ -30,6 +30,7 @@ templates/
 | `phpunit.xml.dist` | Optional | Starter PHPUnit configuration pointing at `tests/bootstrap.php` and the `tests/` directory. |
 | `stubs/smf.php` | Optional | Typed stubs for common SMF 2.1 core functions so PHPStan and standalone PHPUnit runs do not fail on undefined functions. |
 | `tests/bootstrap.php` | Optional | Defines `SMF` (`1`) if missing, then loads `vendor/autoload.php` and `stubs/smf.php` for PHPUnit. |
+| `.gitignore` | Optional | Ignores `Makefile` build artifacts (`build/`, `dist/`), `Makefile.local`, `vendor/`, `node_modules/`, PHPUnit caches, and common editor/OS files. |
 
 ## How to Use
 

@@ -1,0 +1,22 @@
+# Build & packaging artifacts (from Makefile)
+/build/
+/dist/
+
+# Local Makefile overrides
+Makefile.local
+
+# Composer & testing
+/vendor/
+.phpunit.cache/
+.phpunit.result.cache
+
+# Frontend (if using ui-install / ui-build)
+/node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

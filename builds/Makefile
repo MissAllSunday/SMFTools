@@ -138,6 +138,7 @@ validate-xml:
 	elif command -v xmllint > /dev/null 2>&1; then \
 		echo "==> Validating $(PKG_XML)..."; \
 		xmllint --noout "$(PKG_XML)"; \
+		echo "==> $(PKG_XML) is valid."; \
 	else \
 		echo "==> xmllint not installed (skipped)."; \
 	fi

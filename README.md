@@ -25,6 +25,7 @@ Reusable build tooling and audit checklists for SMF 2.1 mod development.
 │   └── security-audit/
 │       └── guide.md
 └── templates/
+    ├── .gitignore
     ├── .github/
     │   └── workflows/
     │       └── ci.yml
