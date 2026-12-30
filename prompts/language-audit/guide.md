@@ -30,8 +30,10 @@
 
 ---
 
-## PART B: Missing & Unused `$txt` Keys  - [ ] **B1. Inventory base language keys** - Extract all `$txt['...']` (and `$helptxt['...']`, `$editortxt['...']`) keys defined in `$MOD_DIR/$LANG_DIR/*.$BASE_LANG.php`. - Flag duplicate key definitions inside the same file. - [ ] **B2. Find missing keys referenced in code and templates** - Search `$CODE_DIRS` and `$THEME_DIRS` (relative to `$MOD_DIR`) for `$txt['...']`, `$helptxt['...']`, and `loadLanguage(...)` calls belonging to this mod.
-- Flag any key used in PHP or template files that is missing from the base `$BASE_LANG` file (ignoring core SMF `$txt` keys).
+## PART B: Missing & Unused `$txt` Keys  
+- [ ] **B1. Inventory base language keys** - Extract all `$txt['...']` (and `$helptxt['...']`, `$editortxt['...']`) keys defined in `$MOD_DIR/$LANG_DIR/*.$BASE_LANG.php`. - Flag duplicate key definitions inside the same file. 
+- [ ] **B2. Find missing keys referenced in code and templates** - Search `$CODE_DIRS` and `$THEME_DIRS` (relative to `$MOD_DIR`) for `$txt['...']`, `$helptxt['...']`, and `loadLanguage(...)` calls belonging to this mod.
+    - Flag any key used in PHP or template files that is missing from the base `$BASE_LANG` file (ignoring core SMF `$txt` keys).
 - [ ] **B3. Find unused keys in base language file**
     - Compare the keys defined in B1 against references found in B2 (including dynamic keys built via string concatenation such as `$txt['mymod_' .$key]`).
     - Log potentially unused keys as leads to inspect before removing.
