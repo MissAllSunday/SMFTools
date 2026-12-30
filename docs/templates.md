@@ -2,23 +2,6 @@
 
 Starter configuration files for SMF 2.1 mods. They align with [`builds/Makefile`](makefile.md), the `ci-audit` guide, and modern PHP defaults (**PHP `>=8.2`**, **MPL-2.0** license) so new mods can adopt static analysis, unit testing, and CI without starting from scratch.
 
-## Directory Layout
-
-```text
-templates/
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-├── stubs/
-│   └── smf.php
-├── tests/
-│   └── bootstrap.php
-├── composer.json
-├── package-info.xml
-├── phpstan.neon.dist
-└── phpunit.xml.dist
-```
-
 ## Included Files
 
 | File | Required? | Purpose |

@@ -2,43 +2,6 @@
 
 Reusable build tooling and audit checklists for SMF 2.1 mod development.
 
-## Repository Structure
-
-```text
-├── README.md
-├── builds/
-│   ├── Makefile
-│   └── Makefile.local.example
-├── docs/
-│   ├── conventions.md
-│   ├── makefile.md
-│   ├── prompts.md
-│   ├── requirements.md
-│   └── templates.md
-├── prompts/
-│   ├── ci-audit/
-│   │   └── guide.md
-│   ├── compat-verification/
-│   │   └── guide.md
-│   ├── release-checklist/
-│   │   └── guide.md
-│   └── security-audit/
-│       └── guide.md
-└── templates/
-    ├── .gitignore
-    ├── .github/
-    │   └── workflows/
-    │       └── ci.yml
-    ├── composer.json
-    ├── package-info.xml
-    ├── phpstan.neon.dist
-    ├── phpunit.xml.dist
-    ├── stubs/
-    │   └── smf.php
-    └── tests/
-        └── bootstrap.php
-```
-
 ## Quick Start
 
 ### Generic `Makefile` (`builds/`)
