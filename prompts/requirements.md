@@ -14,10 +14,10 @@ Keep this file separate from the verification guide so the local agent doesn't w
 
 ## 2. Local LLM / Agent Requirements
 - **Tooling:** Must support **terminal command execution** and **file editing** (to tick `- [ ]` -> `- [x]` checkboxes and update the `Findings Log`).
-- **Context window (`num_ctx`):**
-  - **Minimum:** `32768` (32k) — sufficient for small/medium mods, or when splitting Part A and Part B into separate sessions.
-  - **Recommended:** `65536` (64k) — allows running the full guide in a single session with headroom for larger `grep`, `phpcs`, or `phpstan` outputs.
+- **Context window (`num_ctx`):** Benchmarks below assume running the **full guide in a single session** with `0%` cache hit. Splitting `PART A` / `PART B` / etc. into separate sessions lowers these thresholds.
+  - **Small mods (no DB / few files):** Minimum `32768` (`32k`). Handles `compat-verification` (`~13k` peak) and `security-audit` (`~27k` peak).
+  - **Medium mods (CRUD / DB footprint):** Minimum `65536` (`64k`). Handles `security-audit` in a single session (`~39k` peak) with headroom for `grep`, `phpcs`, or `phpstan` outputs.
+  - **Large mods (full backend/frontend, 100+ PHP files):** Minimum `98304` (`96k`) to `131072` (`128k`). Required to run `security-audit` in a single session without truncation (`~71k` peak / `2.3m` total tokens on `Breeze`).
 
-## 3. Sharing / Usage Tip
-1. Place both files in the same folder or share them together.
-2. Only pass the **verification guide** to the local agent; keep this `requirements.md` as human-facing documentation before starting the run.
+## 3. Usage Tip
+Keep this `requirements.md` as human-facing reference before starting a run. Only pass the chosen `prompts/<guide-name>/guide.md` to the local agent.

@@ -62,8 +62,9 @@ Use the output to review every table definition and raw SQL query in B2 and B3.
 
 ### B2. Engine-specific SQL & syntax traps `- [ ]`
 ```bash
-grep -rnE "GROUP_CONCAT|FIND_IN_SET|IFNULL|LIMIT\s+[0-9]+\s*,\s*[0-9]+|BACKTICK|\`" ${INSTALL_FILES} ${CODE_DIRS} ${SQL_SURFACE} 2>/dev/null || echo "Clean"
+grep -rniE "GROUP_CONCAT|FIND_IN_SET|IFNULL|LIMIT\s+[0-9]+\s*,\s*[0-9]+|BACKTICK|\`" ${INSTALL_FILES} ${CODE_DIRS}${SQL_SURFACE} 2>/dev/null || echo "Clean"
 ```
+
 Check for portability issues across MySQL, MariaDB, and PostgreSQL:
 - Avoid backticks `` ` `` in raw queries (PostgreSQL rejects them).
 - Avoid `LIMIT offset, count` (use `LIMIT count OFFSET offset` or SMF's placeholders).
@@ -79,10 +80,12 @@ Inspect every `db_create_table` / `db_add_column` definition from B1:
 
 ## PART C — Optional SMF Core Cross-Check
 
-### C1. Check against local `SMF_CORE` (if set) `- [ ]`
+### C1. Check hooks & core calls against local `SMF_CORE` (if set) `- [ ]`
 ```bash
 if [ -n "${SMF_CORE}" ] && [ -d "${SMF_CORE}" ]; then
   echo "SMF_CORE configured at ${SMF_CORE}"
+  [ -f package-info.xml ] && grep -rn "<hook " package-info.xml || true
+  grep -rnE "add_integration_function" ${INSTALL_FILES}${CODE_DIRS} 2>/dev/null || true
   grep -rnE "call_integration_hook|add_integration_function" "${SMF_CORE}/Sources" 2>/dev/null | head -n 5
 else
   echo "SMF_CORE not set (skipped)"
