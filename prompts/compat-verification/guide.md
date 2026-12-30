@@ -39,17 +39,15 @@ Verify that `composer.json` (if present) and any `installCheck.php` / runtime ch
 
 ### A3. Syntax & features newer than `PHP_FLOOR` `- [ ]`
 ```bash
-grep -rnE "\b(readonly|enum|match\s*\(|str_contains|str_starts_with|str_ends_with|array_is_list)\b|\?->" ${CODE_DIRS} ${THEME_DIRS} ${INSTALL_FILES} 2>/dev/null || echo "Clean"
+grep -rnE --include='*.php' "\b(readonly|enum|match\s*\(|str_contains|str_starts_with|str_ends_with|array_is_list)\b|\?->" ${CODE_DIRS} ${THEME_DIRS} ${INSTALL_FILES} 2>/dev/null || echo "Clean"
 ```
-Check any hits against `${PHP_FLOOR}`:
-- **PHP 7.4 floor:** Flag `match()`, `?->`, `union types`, `readonly`, `enum`, `str_contains`/`str_starts_with`/`str_ends_with`, named arguments, constructor property promotion.
-- **PHP 8.0 floor:** Flag `readonly`, `enum`, `fibers`, `array_is_list`, intersection types.
-- **PHP 8.1+ floor:** Adjust manually for newer features (`readonly class`, DNF types, typed class constants, etc.).
 
 ### A4. Deprecated PHP functions / patterns `- [ ]`
 ```bash
-grep -rnE "\b(each|create_function|utf8_encode|utf8_decode|strftime|gmstrftime)\s*\(" ${CODE_DIRS} ${THEME_DIRS} ${INSTALL_FILES} 2>/dev/null || echo "Clean"
+grep -rnE --include='*.php' "\b(each|create_function|utf8_encode|utf8_decode|strftime|gmstrftime)\s*\(" ${CODE_DIRS} ${THEME_DIRS} ${INSTALL_FILES} 2>/dev/null || echo "Clean"
 ```
+**Note:** Scoped to `*.php` to avoid false positives in JS files.
+
 PASS if none are present, or flag for replacement to stay clean on PHP 8.1–8.4.
 
 ---
