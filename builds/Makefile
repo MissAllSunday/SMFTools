@@ -119,7 +119,7 @@ sync:
 			cp -a "$$dir/." "$(SMF_DIR)/$$dir/"; \
 		fi; \
 	done
-	@echo "==> Done. Install via Admin > Package Manager, or uninstall/reinstall to refresh hooks."
+	@echo "==> Synced $(PKG_DIRS) for local debugging. Remember to update hooks or DB schema manually if changed."
 
 ## Remove build artifacts (keeps vendor/)
 clean:

@@ -54,6 +54,6 @@ make package PHP_FLOOR=8.2
 | `make test` | Runs `composer phpunit` if `"phpunit"` is present in `composer.json`. Skips cleanly if not configured. |
 | `make coverage` | Runs `$(VENDOR_DIR)/bin/phpunit -c phpunit.xml.dist --coverage-html build/coverage` and outputs the HTML report to `build/coverage/index.html`. Skips cleanly if PHPUnit or `phpunit.xml.dist` is missing. |
 | `make package` | Runs `lint` and `test` first, copies `PKG_FILES` and `PKG_DIRS` into `$(BUILD_DIR)`, runs `php -l` on every packaged `.php` file, builds `$(DIST_DIR)/$(ZIP_NAME)` with `zip -r -X -9`, prints the archive size, and lists its contents. |
-| `make sync SMF_DIR=/path/to/smf` | Validates that `SMF_DIR` is set and contains `index.php`, then copies `PKG_DIRS` into `$(SMF_DIR)`. After syncing, install via **Admin > Package Manager**, or uninstall/reinstall to refresh hooks. |
+| `make sync SMF_DIR=/path/to/smf` | Intended for local development and debugging. Quickly copies `PKG_DIRS` (e.g., `Sources/`, `Themes/`) straight into an existing SMF 2.1 installation so you can iterate without rebuilding the `.zip`. Requires the mod to already be installed and to mirror SMF's directory layout. Does **not** copy `PKG_FILES` (`package-info.xml`, `install.php`, etc.), register hooks, or run database changes; remember to update hooks and DB schema manually if your changes affect them. |
 | `make clean` | Removes `build/`, `dist/`, and `.phpunit.cache` while keeping `$(VENDOR_DIR)/`. |
 | `make distclean` | Runs `clean` and also removes `$(VENDOR_DIR)/`. |
