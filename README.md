@@ -32,7 +32,7 @@ Reusable build tooling and audit checklists for SMF 2.1 mod development.
 Copy `builds/Makefile` into the root of your mod:
 
 ```bash
-curl -fsSL [https://raw.githubusercontent.com/MissAllSunday/SMFTools/main/builds/Makefile](https://raw.githubusercontent.com/MissAllSunday/SMFTools/main/builds/Makefile) -o Makefile
+curl -fsSL https://raw.githubusercontent.com/MissAllSunday/SMFTools/main/builds/Makefile -o Makefile
 ```
 
 Run `make help` to list available targets. For per-mod overrides (like `PHP_FLOOR`, `PKG_DIRS`, or `SMF_DIR`), create a `Makefile.local` file in your mod root using `builds/Makefile.local.example` as a reference.
