@@ -1,72 +1,55 @@
 # SMFTools
 
-Generic development, packaging (`Makefile`), and PHP/DB compatibility verification tools for **SMF 2.1** modifications.
-
-Designed to be reusable across mods without modifying the core templates: copy what you need into a repository, set a few parameters, and run.
+Reusable build tooling and audit checklists for SMF 2.1 mod development.
 
 ## Repository Structure
 
 ```text
-SMFTools/
+├── README.md
 ├── builds/
 │   ├── Makefile
 │   └── Makefile.local.example
-├── prompts/
-│   ├── requirements.md
-│   ├── compat-verification/
-│   │   └── guide.md
-│   └── release-checklist/
-│       └── guide.md
-├── .gitignore
-├── LICENSE
-└── README.md
+├── docs/
+│   ├── conventions.md
+│   ├── makefile.md
+│   ├── prompts.md
+│   └── requirements.md
+└── prompts/
+    ├── ci-audit/
+    │   └── guide.md
+    ├── compat-verification/
+    │   └── guide.md
+    ├── release-checklist/
+    │   └── guide.md
+    └── security-audit/
+        └── guide.md
 ```
 
 ## Quick Start
 
-### 1. Generic `Makefile` (`builds/`)
+### Generic `Makefile` (`builds/`)
 
 Copy `builds/Makefile` into the root of your mod:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/MissAllSunday/SMFTools/main/builds/Makefile -o Makefile
+curl -fsSL [https://raw.githubusercontent.com/MissAllSunday/SMFTools/main/builds/Makefile](https://raw.githubusercontent.com/MissAllSunday/SMFTools/main/builds/Makefile) -o Makefile
 ```
 
-Metadata (`PKG_ID`, `VERSION`, `ZIP_NAME`) is read directly from `package-info.xml`. Composer, PHPStan, and PHPUnit targets are optional and skip cleanly if not configured.
+Run `make help` to list available targets. For per-mod overrides (like `PHP_FLOOR`, `PKG_DIRS`, or `SMF_DIR`), create a `Makefile.local` file in your mod root using `builds/Makefile.local.example` as a reference.
 
-If a mod uses a non-default layout or a different PHP floor, create a `Makefile.local` file in the mod root (see `builds/Makefile.local.example`):
+### Audit & Checklist Guides (`prompts/`)
 
-```makefile
-PHP_FLOOR := 8.2
-PKG_DIRS  := Sources/MyMod Themes/default
-```
+1. Review [`docs/requirements.md`](docs/requirements.md) for required CLI tools and LLM context window (`num_ctx`) tiers.
+2. Copy the desired `prompts/<guide-name>/guide.md` into an untracked folder in your mod (e.g., `tmp/`).
+3. Fill in the **Parameters** block and run it with a local coding agent or manually.
 
-Common commands:
+## Documentation
 
-```bash
-make help
-make install
-make lint
-make test
-make package
-make sync SMF_DIR=/path/to/smf
-```
-
-### 2. Compatibility Verification Guide (`prompts/compat-verification/`)
-
-A parameterized checklist to verify that an SMF 2.1 mod complies with its declared **PHP floor** and SMF 2.1's minimum database requirements (**MySQL >= 5.6**, **MariaDB >= 10**, **PostgreSQL >= 9.6**).
-
-1. Check [`prompts/requirements.md`](prompts/requirements.md) for CLI tools and optional dependencies (Docker, Composer, Git).
-2. Copy `guide.md` into an untracked folder in your mod (e.g., `tmp/compat-verification-guide.md`).
-3. Fill in the **Parameters** block (`MOD_DIR`, `PHP_FLOOR`, `SMF_CORE`, `CODE_DIRS`, `SQL_SURFACE`). Leave optional parameters blank (`""`) to skip them.
-4. Run the guide step by step with a local coding agent (recommended: `32k` minimum context window, `64k` recommended) or manually.
-
-## Conventions
-
-- Directories and documentation/script files use `kebab-case`.
-- Standard root/tool filenames remain unchanged (`README.md`, `LICENSE`, `Makefile`).
-- **Sensible defaults:** Tools and guides assume SMF's standard directory layout (`Sources/`, `Themes/default/`) out of the box. If a mod uses a custom structure, override `PKG_DIRS` / `CODE_DIRS` / `THEME_DIRS` in `Makefile.local` or in the guide's `Parameters` block.
+- [`docs/makefile.md`](docs/makefile.md): Full command reference, configurable variables, and `Makefile.local` overrides.
+- [`docs/prompts.md`](docs/prompts.md): Available guides and how to run them.
+- [`docs/requirements.md`](docs/requirements.md): Human-facing CLI and local LLM context requirements.
+- [`docs/conventions.md`](docs/conventions.md): Naming rules and sensible defaults.
 
 ## License
 
-MIT
+MIT License. See [LICENSE](LICENSE) for details.
