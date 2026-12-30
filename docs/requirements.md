@@ -11,6 +11,9 @@ Keep this file separate from the guides in `prompts/` so the local agent does no
 - **Git** *(optional)*: Useful for inspecting diffs, reverting temporary changes, and keeping copied guides untracked.
 - **Local SMF 2.1 copy** *(read-only, optional)*: Referenced only when a guide needs to verify core hooks, functions, or database driver behavior directly.
 - **Node.js & npm** *(optional)*: Only needed if the mod includes a frontend build step (`package.json`).
+- **`xmllint`** *(optional)*: Used by `make validate-xml` and the `package-info-audit` guide to validate XML syntax.
+- Ubuntu / Debian / Linux Mint: `sudo apt install libxml2-utils`
+- macOS: pre-installed (or `brew install libxml2` for a newer version)
 
 ## 2. Local LLM / Agent Requirements
 - **Tooling:** Must support **terminal command execution** and **file editing** (to tick `- [ ]` -> `- [x]` checkboxes and update the `Findings Log`).

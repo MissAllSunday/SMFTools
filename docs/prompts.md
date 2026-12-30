@@ -12,6 +12,8 @@ Before starting a run, check [`docs/requirements.md`](requirements.md) for CLI t
 | **Security Audit** | `prompts/security-audit/guide.md` | Audits SQL safety, CSRF tokens, permissions, XSS/superglobals, dangerous functions, and file hygiene. |
 | **CI/CD Audit** | `prompts/ci-audit/guide.md` | Reviews GitHub Actions triggers, action versions, PHP matrices, Composer, optional Node/npm lockfiles, and caching. |
 | **Release Checklist** | `prompts/release-checklist/guide.md` | Pre-release verification steps before tagging and packaging a mod. |
+| **Package Info Audit** | `prompts/package-info-audit/guide.md` | Validates `package-info.xml` syntax, version parity, SMF 2.1 version ranges, file/directory references, and `install`/`uninstall` hook symmetry. |
+| **Language Audit** | `prompts/language-audit/guide.md` | Audits language files for PHP syntax, UTF-8/BOM issues, packaging, missing or unused `$txt` keys, translation parity, and `sprintf` placeholder mismatches. |
 
 ## How to Run a Guide
 
